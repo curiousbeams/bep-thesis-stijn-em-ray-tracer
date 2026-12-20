@@ -1,3 +1,7 @@
+---
+site:
+    hide_authors: false
+---
 ```{image} ./figures/logos/logo_rgb@16x.png
 :alt: TU Delft logo
 :width: 40%

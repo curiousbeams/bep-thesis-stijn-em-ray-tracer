@@ -50,7 +50,9 @@ mathematical operation structures[@Paszke2019]. Since many numerical
 optimization algorithms rely on gradient information to iteratively
 improve a system's performance, the integration of automatic
 differentiation into scientific simulation software offers significant
-opportunities for more advanced and accessible optimization methods.\
+opportunities for more advanced and accessible optimization methods.
+
+
 EM Ray Tracer aims to contribute to the field of electron microscopy
 simulation and design by combining electron-optical ray tracing and
 aberration analysis with the automatic differentiation capabilities of

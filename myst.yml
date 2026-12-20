@@ -16,10 +16,6 @@ project:
   github: https://github.com/stjkempen/thesis-em-ray-tracer
   bibliography: bibliography.bib
   jupyter: true
-  # jupyter:
-  #   server:
-  #     url: 'http://localhost:8888'
-  #     token: 'playground'
   open_access: true
   license: CC-BY-4.0
   requirements:
@@ -36,17 +32,11 @@ project:
     - id: skempen
       name: Stijn Kempen
       email: s.t.j.kempen@student.tudelft.nl
-      affiliations: [imphys]
     - id: gvarnavides
       name: Georgios Varnavides
       email: g.varnavides@tudelft.nl
       orcid: 0000-0001-8338-3323
-      affiliations:
-        - id: imphys
-          department: Imaging Physics, Applied Sciences
-          institution: Delft University of Technology
-          address: Gebouw 22, Lorentzweg 1, 2628 CJ, Delft, NL
-          ror: 02e2c7k09
+
       roles:
         - Conceptualization
         - Funding acquisition
@@ -55,19 +45,9 @@ project:
         - Validation
         - Visualization
         - Writing - original draft
-  abbreviations:
-    SEM: scanning electron microscope
-    TEM: transmission electron microscope
-    STEM: scanning transmission electron microscope
-    BF: bright field
-    ODE: ordinary differential equation
-    RK4: fourth-order Runge-Kutta
-    LBFGS: limited-memory Broyden-Fletcher-Goldfarb-Shanno
-    FEM: finite element method
-    GPU: graphics processing unit
-    CPU: central processing unit
-    MPS: Metal Performance Shaders
-    RMS: root mean square
+
 
 site:
   template: book-theme
+  options:
+    hide_authors: true
