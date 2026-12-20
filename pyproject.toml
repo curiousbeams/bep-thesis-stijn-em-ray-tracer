@@ -7,7 +7,9 @@ authors = [
     { name = "stjkempen", email = "stjkempen@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "mystmd>=1.15.0",
+]
 
 [project.scripts]
 thesis-em-ray-tracer = "thesis-em-ray-tracer:main"
