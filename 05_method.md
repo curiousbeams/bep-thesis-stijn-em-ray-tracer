@@ -239,8 +239,8 @@ throughout the package. The implementation of these are explained in
 
 ## Optical system {#sec: optical system}
 
-<figure id="fig:placehold" data-latex-placement="H">
-<img src="./SEM.png" />
+<figure id="fig:standard_sem" data-latex-placement="H">
+<img src="./figures/SEM.png" />
 <figcaption>System trace of a SEM with all the ideal components of a
 standard two condenser + objective SEM</figcaption>
 </figure>
@@ -433,8 +433,8 @@ consequently be depicted as well as its derivatives, see
 [2.4](#fig:analytprofile){reference-type="ref+label"
 reference="fig:analytprofile"}.
 
-<figure id="fig:analytprofile" data-latex-placement="H">
-<img src="./analtyical_fig.png" style="width:50.0%" />
+<figure id="fig:analyticalprofile" data-latex-placement="H">
+<img src="./figures/analytical_fig.png" style="width:50.0%" />
 <figcaption>Electrostatic potential profile and first derivative from
 profile defined above</figcaption>
 </figure>
@@ -646,7 +646,7 @@ the Laplace expansion of
 reference="sec: non-paraxial"}, is therefore evaluated once per
 half-step grid point rather than once per ray and stage.
 
-<figure id="fig:placeholder" data-latex-placement="H">
+<figure id="fig:rk4_illustrativestep" data-latex-placement="H">
 <img src="./figures/rk4_fig.png" style="width:50.0%" />
 <figcaption>Points evaluated at each Runge-Kutta 4 step<span
 class="citation" data-cites="lowebms_rk4"></span></figcaption>
@@ -743,7 +743,7 @@ store all evaluated position of the trace. This allows visualizations to
 be made of non-linear sections at the cost of a more expensive
 bookkeeping.
 
-<figure id="fig:placeholder" data-latex-placement="H">
+<figure id="fig:plottrajectory" data-latex-placement="H">
 <img src="./figures/trajectory.png" style="width:100.0%" />
 <figcaption>Illustration showing the effect of different snapshot modes.
 Left shows the True snapshot mode which is accurate. The middle mode
@@ -1055,7 +1055,7 @@ The schedulers supported by default in EM Ray Tracer are:
   number of steps. The decay is slow at the start and end, while it is
   fastest in the middle.
 
-<figure id="fig:placeholder" data-latex-placement="H">
+<figure id="fig:schedulers" data-latex-placement="H">
 <img src="./figures/schedulers.png" style="width:80.0%" />
 <figcaption>Illustration of the learning rate adjustment of the
 schedulers used throughout EM Ray Tracer</figcaption>

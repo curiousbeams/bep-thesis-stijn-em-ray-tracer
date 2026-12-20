@@ -1,5 +1,5 @@
 
-# Abstract {#abstract .unnumbered}
+# Abstract
 
 Aberration correction and electron-optical design rely on simulation
 tools that are often closed, hard to extend, or unable to provide
@@ -9,7 +9,9 @@ simulation, aberration analysis and optimization of electron-optical
 systems. The package has three goals: determining aberration
 coefficients to arbitrary order, keeping every user-supplied parameter
 differentiable with respect to every output, and serving as an
-educational tool.\
+educational tool.
+
+
 Rays are traced through a combined system of ideal thin components as
 well as round, multipole and 3D field components. The solver that traces
 the rays mainly uses fourth order Runge-Kutta integration of paraxial or
@@ -22,7 +24,9 @@ been removed. Automatic differentiation provides exact gradients, which
 are used for optimization with objectives such as spot size,
 transmission and target aberration coefficients. Both gradient based
 optimization and iterative grid search can be used to find the least RMS
-plane.\
+plane.
+
+
 The package is validated against Glaser aberration theory. The fitted
 spherical aberration C30 agrees with the analytical aberration integral
 to at least six significant digits for non-paraxial orders of three and

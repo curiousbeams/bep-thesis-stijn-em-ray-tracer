@@ -1,16 +1,73 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  id: 935cf2cf-cbcf-403b-a560-4cde00daf738
+  id: curious-beams-thesis-em-ray-tracer
   title: EM Ray Tracer
-  subtitle: 
+  subtitle:
     A Differentiable Framework for Simulation, Aberration Analysis and Optimization
      of Electron-Optical Systems
-  # keywords: []
+  keywords:
+    - electron optics
+    - ray tracing
+    - aberrations
+    - automatic differentiation
+    - PyTorch
+    - scanning electron microscopy
   github: https://github.com/stjkempen/thesis-em-ray-tracer
-  # To autogenerate a Table of Contents, run "myst init --write-toc"
+  bibliography: bibliography.bib
+  jupyter: true
+  # jupyter:
+  #   server:
+  #     url: 'http://localhost:8888'
+  #     token: 'playground'
+  open_access: true
+  license: CC-BY-4.0
+  requirements:
+    - 'Dockerfile'
+    - requirements.txt
+  resources:
+    - notebooks/**/*
+  exports:
+    - format: meca
+  exclude:
+    - README.md
+    - notebooks/__pycache__/**
+  authors:
+    - id: skempen
+      name: Stijn Kempen
+      email: s.t.j.kempen@student.tudelft.nl
+      affiliations: [imphys]
+    - id: gvarnavides
+      name: Georgios Varnavides
+      email: g.varnavides@tudelft.nl
+      orcid: 0000-0001-8338-3323
+      affiliations:
+        - id: imphys
+          department: Imaging Physics, Applied Sciences
+          institution: Delft University of Technology
+          address: Gebouw 22, Lorentzweg 1, 2628 CJ, Delft, NL
+          ror: 02e2c7k09
+      roles:
+        - Conceptualization
+        - Funding acquisition
+        - Project administration
+        - Software
+        - Validation
+        - Visualization
+        - Writing - original draft
+  abbreviations:
+    SEM: scanning electron microscope
+    TEM: transmission electron microscope
+    STEM: scanning transmission electron microscope
+    BF: bright field
+    ODE: ordinary differential equation
+    RK4: fourth-order Runge-Kutta
+    LBFGS: limited-memory Broyden-Fletcher-Goldfarb-Shanno
+    FEM: finite element method
+    GPU: graphics processing unit
+    CPU: central processing unit
+    MPS: Metal Performance Shaders
+    RMS: root mean square
+
 site:
   template: book-theme
-  # options:
-  #   favicon: favicon.ico
-  #   logo: site_logo.png

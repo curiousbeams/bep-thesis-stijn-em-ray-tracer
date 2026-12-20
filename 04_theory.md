@@ -10,7 +10,7 @@ The following sections provide a detailed overview of the theoretical
 foundations and computational methods implemented throughout EM Ray
 Tracer.
 
-## Optical components {#thin optical components}
+## Optical components
 
 This section will constrain itself to the mathematics and physics behind
 optical components. Many of these components fall under thin components,
@@ -165,7 +165,7 @@ $$t\equiv\frac{R_{outer}^2-r^2}{R_{outer}^2-R_{inner}^2}$$ and $t$ is
 clamped between 0 and 1. The application of this soft edge function is
 illustrated below.
 
-<figure id="fig:placeholder" data-latex-placement="H">
+<figure id="fig:softedge" data-latex-placement="H">
 <img src="./figures/softedge.png" style="width:100.0%" />
 <figcaption>Soft aperture edge of radius <span
 class="math inline"><em>R</em> = 2</span> mm and edge width <span
@@ -248,14 +248,14 @@ section will also show how the par-axial approximation is derived for a
 rotationally symmetric field and it will present the full non-par axial
 equations of motion[@HawkesKasper2018].
 
-### relativistic equations of motion {#sec: EOM relativistic}
+### relativistic equations of motion
 
 The electron microscopes this software is designed for often have
 electron voltages ranging from 1kV up to 200 kV. At 1 kV the speed of
 the electron according to the classical theory is overestimated by 0.15%
 while at 200 kV this overestimate increase to 27.24%.
 
-<figure id="fig:placeholder" data-latex-placement="H">
+<figure id="fig:classicalvsrelativistic" data-latex-placement="H">
 <img src="./figures/electron_rel.png" style="width:50.0%" />
 <figcaption>Illustration showing deviation between classical an
 relativistic theory on the speed of the electron when having been
@@ -323,7 +323,7 @@ reference="eq:N2"}. $$\begin{equation}
     \frac{dp_i}{dt}=\frac{d(\gamma m\frac{dx_i}{dt})}{dz}v_z=\frac{d(p_zx_i')}{dz}v_z
 \end{equation}$$
 
-### Paraxial approximation {#sec: paraxial}
+### Paraxial approximation
 
 Initially, the force field can be simplified by discarding the higher
 order terms. The force is found using the lorentz equation for an
@@ -474,7 +474,7 @@ depicted below. $$\begin{align*}
 \end{align*}$$ The accumulated error of this scheme scales with
 $\mathcal{O}(h^2)$, where $h$ is the step size.
 
-## Field expansion {#sec:axial expansion}
+## Field expansion
 
 This section will explain how the software is able to support a variety
 of field input methods. Eventually all field components need to be
@@ -572,12 +572,12 @@ space. $$\begin{equation}
 \end{equation}$$ The multipole expansion is consequently equivalent for
 both fields and thus stated for the generalized potential.
 $$\begin{equation}
-    \Phi(w,z)=Re[\sum_{m=0}^\infty\sum_{k=0}^\infty (\frac{-1}{4})^k\frac{m!}{k!(m+k)!}\Tilde{\Phi}_m^{(2k)}(z)w^{m+k}\bar{w}^k]
+    \Phi(w,z)=Re[\sum_{m=0}^\infty\sum_{k=0}^\infty (\frac{-1}{4})^k\frac{m!}{k!(m+k)!}\tilde{\Phi}_m^{(2k)}(z)w^{m+k}\bar{w}^k]
 \end{equation}$$ With the complex convention from
 [\[complex representation\]](#complex representation){reference-type="ref+label"
 reference="complex representation"}, k is the order of the expansion and
 m is the angular order of interest.\
-$\Tilde{\Phi}_m^{(2k)}(z)=a_m-ib_m$ where a is the normal component
+$\tilde{\Phi}_m^{(2k)}(z)=a_m-ib_m$ where a is the normal component
 while b is the skew component, these specify the rotation and the
 magnitude.
 
@@ -596,7 +596,7 @@ $\nabla^2\phi=-\rho$ is solved in the fourier domain as shown in
 [\[fourier laplace\]](#fourier laplace){reference-type="ref+label"
 reference="fourier laplace"}. $$\begin{equation}
     \label{fourier laplace}
-    (k_x^2+k_y^2+k_z^2)\Tilde{\phi}=-\Tilde{\rho}
+    (k_x^2+k_y^2+k_z^2)\tilde{\phi}=-\tilde{\rho}
 \end{equation}$$
 
 ## Analytic standard axial fields {#sec: analytic standard fields}
@@ -648,7 +648,7 @@ of the einzel lens, the closer k is to 1 the closer the electron will be
 to becoming stationary at the field centre. $a$ influences how spread
 out as well as how sharp the field is.
 
-<figure id="fig:placeholder" data-latex-placement="H">
+<figure id="fig:schiske_profile" data-latex-placement="H">
 <img src="./figures/schiske_profile.png" style="width:100.0%" />
 <figcaption>Figure illustrating Schiske’s axial profile<br />
 (a) Shows the effect of varying <span
