@@ -5,14 +5,13 @@ In this chapter, numerous examples of the software in use will be presented. It 
 (sec-linearsem)=
 ## Linear SEM two condenser setup
 
-This section provides an example of a conventional scanning electron microscope (SEM) setup, specifically the two condenser. It is modeled using linear thin optical components. [](#fig-sem-two-condenser) depicts the trace of rays from a fan entering the system.
+This section provides an example of a conventional scanning electron microscope (SEM) setup, specifically the two condenser. It is modeled using linear thin optical components. [](#fig-sem-optimization) depicts the trace of rays from a fan entering the system.
 
-```{figure} ./figures/SEM.png
-:name: fig-sem-two-condenser
-:width: 80%
+:::{figure} #app:optimization
+:label: fig-sem-optimization
+:placeholder: /figures/SEM.png
 
-Figure depicting visualization of SEM two condenser system built from linear thin components
-```
+:::
 
 The system is initialized by specifying each component and then combining them into a optical system class. The trace is consequently traced and visualized using the single plot method from standard plots. Finally the least RMS plane was found using the default gradient optimizer, LBFGS.
 

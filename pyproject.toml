@@ -8,12 +8,30 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "em-ray-tracer",
+    "ipympl>=0.10.0",
+    "jupyterlab>=4.7.0",
+    "jupytext>=1.19.8",
+    "matplotlib>=3.11.2",
+    "ipywidgets>=8.1.8",
     "mystmd>=1.15.0",
+    "numpy>=2.5.5",
+    "torch>=2.16.0",
+    "ipykernel>=6.29,<7",
+    "jupyterlab-myst>=2.6.0",
 ]
 
-[project.scripts]
-thesis-em-ray-tracer = "thesis-em-ray-tracer:main"
+
 
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.sources]
+em-ray-tracer = { git = "https://github.com/curiousbeams/em-ray-tracer" }
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
