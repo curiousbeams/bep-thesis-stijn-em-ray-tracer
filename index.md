@@ -2,9 +2,9 @@
 site:
     hide_authors: false
 ---
-```{image} ./figures/logos/logo_rgb@16x.png
+```{image} ./figures/logos/opening_logo_white_lines.png
 :alt: TU Delft logo
-:width: 40%
+:width: 100%
 :align: center
 ```
 
@@ -35,25 +35,4 @@ A Differentiable Framework for Simulation, Aberration Analysis and Optimization 
 :class: text-lg font-bold mt-12
 Bachelor Thesis Applied Physics
 :::
-::::
-
-::::{div}
-:class: grid grid-cols-2 gap-8 mt-24
-
-:::{div}
-*Author:*  
-**Stijn Kempen**  
-Student Number: 6286518
-:::
-
-:::{div}
-:class: text-right
-*Supervisor:*  
-**Dr. Georgios Varnavides**
-:::
-::::
-
-::::{div}
-:class: text-center mt-16
-2026-12-20
 ::::

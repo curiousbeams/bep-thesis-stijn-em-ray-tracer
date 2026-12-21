@@ -51,3 +51,5 @@ site:
   template: book-theme
   options:
     hide_authors: true
+    logo_text: EM Ray Tracer
+    logo: figures/logos/opening_logo_white_lines.png
