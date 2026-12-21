@@ -13,7 +13,9 @@ This section provides an example of a conventional scanning electron microscope 
 
 :::
 
-The system is initialized by specifying each component and then combining them into a optical system class. The trace is consequently traced and visualized using the single plot method from standard plots. Finally the least RMS plane was found using the default gradient optimizer, LBFGS.
+The system is initialized by specifying each component and then combining them into a optical system class. The trace is consequently traced and visualized in the static figure using the single plot method from standard plots. Finally the least RMS plane was found using the default gradient optimizer, LBFGS.
+
+The widget shows how the parameters of each of the thin components can be adjusted in order to optimize towards objectives. The objectives in the widget are minimizing the probe size, enterating below a 
 
 ## Glaser spherical aberration
 
