@@ -15,7 +15,7 @@ This section provides an example of a conventional scanning electron microscope 
 
 The system is initialized by specifying each component and then combining them into a optical system class. The trace is consequently traced and visualized in the static figure using the single plot method from standard plots. Finally the least RMS plane was found using the default gradient optimizer, LBFGS.
 
-The widget shows how the parameters of each of the thin components can be adjusted in order to optimize towards objectives. The objectives in the widget are minimizing the probe size, enterating below a 
+The widget shows how the parameters of each of the thin components can be adjusted in order to optimize towards objectives. The objectives in the widget are minimizing the probe size at the specified image plane while keeping the percentage of the rays transmitted near to 50\%.
 
 ## Glaser spherical aberration
 
@@ -66,7 +66,7 @@ A point source emits a 3 mrad cone, a condenser lens C at 60 mm forms a crossove
 Two numbers are asked for at the specimen: the smallest possible probe, and a chosen probe semi-angle, which sets the trade between current and aberrations.
 The two lens strengths are the unknowns.
 
-The probe angle is not one of the built-in objectives, so the page defines it:
+The probe angle is not one of the built-in objectives, however custom objectives can be specified as illustrated by the following code.
 
 ```{code} python
 from dataclasses import dataclass
@@ -115,13 +115,13 @@ The widget solves the problem three times, each time with a more faithful model 
 1. **Thin lenses**, whose powers are learned and traced with transfer matrices.
    This is cheap, and finds the right neighbourhood from a poor first guess.
 2. **Glaser fields, paraxial.**
-   Each thin focal length is converted to the peak field of a Glaser lens with that projective focal length, using @eq-glaser-focal on its weak branch, and the fields' $B_0$ are learned through the paraxial ODE solver.
+   Each thin focal length is converted to the peak field of a Glaser lens with that projective focal length, and the fields' $B_0$ are learned through the paraxial ODE solver.
 3. **Glaser fields, third order.**
    The same lenses, traced with `ODESolver.nonparaxial(3)`, so that the optimizer now sees the spherical aberration it has to live with.
 
 The same objectives and the same `optimize` call serve all three stages: only the system and the solver change.
 Starting from a good guess matters here, as it does in any non-convex design problem.
-A Glaser lens has two strengths for every projective focal length (@fig-field-lenses), and thin lenses admit solutions of negative power, so a poor start can end on the wrong one.
+A Glaser lens has two strengths for every projective focal length, and thin lenses admit solutions of negative power, so a poor start can end on the wrong one.
 
 The widget's buttons run LBFGS one iteration at a time, redrawing in between.
 Each call is `optimize(objectives, num_iters=1, optimizer_params=OptimizerParams.LBFGS(max_iter=1, max_eval=10))`, and the optimizer's history carries over from one call to the next.
