@@ -127,7 +127,7 @@ The `max_eval` matters: with a single iteration, torch otherwise allows only one
 
 ### Interactive Widget
 
-:::{figure} #app:optimization
+:::{figure} #app:higher_optimization
 :label: fig-optimization
 :placeholder: ./figures/optimization_placeholder.png
 
