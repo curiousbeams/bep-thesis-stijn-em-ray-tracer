@@ -184,6 +184,7 @@ $$
 
 Note that this equation is non-linear in $w$ and thus a multipole can not be described using matrices with exception to the quadrupole and the dipole (a constant kick).
 
+(sec-axialeom)=
 ## Axial equations of motion
 
 This section will present a derivation on how the equations of motion for an electron in an static electromagnetic field are setup. This section will also show how the paraxial approximation is derived for a rotationally symmetric field and it will present the full non-paraxial equations of motion [@HawkesKasper2018].

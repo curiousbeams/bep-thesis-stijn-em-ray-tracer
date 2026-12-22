@@ -24,6 +24,7 @@ Counterarguments were considered in this tradeoff, primarily numerical speed due
 
 Python provides less control over memory and hardware then other languages such as C++ and Rust. EM Ray Tracer solves this issue by utilizing the hardware-control infrastructure of PyTorch. An additional benefit is that this infrastructure naturally supports GPU-acceleration using CUDA.
 
+(sec-pytorch)=
 #### PyTorch
 
 The primary library used within this software is [PyTorch](https://pytorch.org). PyTorch provides users the ability to keep track and store the value of the gradients through each step of a computation, this is method is commonly referred to as Automatic Differentiation (AD) [@Paszke2019]. The gradients are stored in a so called graph. When the user consequently requests the gradient of an output with respect to an input value, PyTorch simply uses the chain rule of differentiation to multiply each of the derivative values from the graph linking the two variables.
@@ -135,9 +136,10 @@ Finally, standard profiles used often such as the Glaser magnetic lens and Schis
 
 3D fieldlenses can be considered quite similar in setup to the round and multipole field lens. Their defining profile is a 3D field which can currently only be build from a sampled 3D grid. This grid is then processed by the field processing system and expanded by the field expansion system. The 3D field lens currently does not allow overlap with other 3D elements.
 
+(sec-processing)=
 ## Field processing
 
-Most systems within EM Ray Tracer require the field components to have a smooth differentiable profile. However, the methods used to define these profiles may not be smooth nor have support for higher order derivatives. In the section below, each of these methods will be illustrated. It will be shown how they are used, what they require and how their input gets processed.
+Most systems within EM Ray Tracer require the field components to have a smooth differentiable profile. However, the information given that defines these profiles may not be smooth nor have support for higher order derivatives. In the section below, each of these methods will be illustrated. It will be shown how they are used, what they require and how their input gets processed.
 
 (sec-sampled-input)=
 ### Sampled Axial and 3D profiles
@@ -305,14 +307,14 @@ Runge Kutta 4 is used as the primary integrator in all systems of EM Ray Tracer.
 
 $\mathbf{k}_2$ and $\mathbf{k}_3$ share the midpoint, so a step costs four evaluations of $\mathbf{f}$ but only three distinct field lookups. The computationally expensive part, which are the axial derivatives and the Laplace expansion of [](#sec-non-paraxial), is therefore evaluated once per half-step grid point rather than once per ray and stage.
 
+(sec-rk4arg)=
+#### Runge-Kutta 4 argumentation
 ```{figure} ./figures/rk4_fig.png
 :name: fig-rk4-illustrative-step
 :width: 50%
 
 Points evaluated at each Runge-Kutta 4 step [@lowebms_rk4]
 ```
-
-#### Runge-Kutta 4 argumentation
 
 RK4 is the primary integrator due to a number of arguments:
 
@@ -390,6 +392,7 @@ Finally there is a `Standardplots` group that uses the building blocks from abov
 - `single`: one ray diagram with automatically scaled limits, shown on screen or saved to a path given on the command line.
 - `multi_order`: side-by-side comparison of the paraxial solution and the non-paraxial solutions of order $1, 3, \dots$ up to a chosen order. All the orders are integrated with the same fixed-step RK4 scheme. Optionally, it shows the normalized on-axis fields $\Phi$ and $B_z$, and marks the plane that minimizes the RMS spot radius within a given spatial interval, this will also show the found spot radius in nm.
 
+(sec-aberration)=
 ## Aberration analysis
 
 The results from the trace can be analyzed for aberrations using the aberrations analysis system. This consists of 3 sub-systems: the general coefficient fit, the plane of least RMS estimator and a rotation fitter. Both the general coefficient fit and the rotation fit are applied at a pre-specified plane. It is often desired to find and analyze the plane at which the image made is sharpest. That is where the estimator for the least RMS plane is used.

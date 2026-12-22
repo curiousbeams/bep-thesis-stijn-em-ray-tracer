@@ -79,6 +79,7 @@ To prevent this phenomenon (often called ringing) from happening, a number of co
 
 However, ringing can still occur as [](#fig-runge) uses many of these tricks already. In this case, the ringing can only be removed by lowering the order or increasing the number of sample points at positions with large gradients. The profile in [](#fig-runge) only has 2 visible peaks near the end, by re-spacing the points such that they are more dense around these regions with large gradients, Runge oscillation is minimized. For 3D fields, variable spacing is currently not supported and as such the number of total points has to be increased.
 
+(sec-rose-comparison)=
 ## Comparison of Rose's corrector results
 
 This section evaluates the results found using Rose's corrector in [](#sec-result-rose).

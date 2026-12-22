@@ -52,7 +52,7 @@ The widget in [](#fig-sem-optimization) gives a specific example for the SEM two
 :placeholder: /figures/SEM.png
 
 :::
-
+(sec-glaserabb)=
 ## Glaser spherical aberration
 
 This section presents the result of a standalone Glaser magnetic lens. It investigates how well the coefficient $C_s$ or $C_{30}$ is estimated using different non-paraxial solvers and the found coefficient value is compared to the Glaser aberration theory.
@@ -332,7 +332,7 @@ In a similar manner, both a hexapole thin component and hexapole field lens are 
 (sec-result-rose)=
 ## Rose's hexapole corrector
 
-This section will present a more complex example that uses Rose's hexapole corrector named after Harald Rose [@Rose1990; @Haider1998Nature]. This corrector makes it possible to correct for spherical aberration caused in this case by the Glaser magnetic lens. It was shown by Scherzer with Scherzer's theorem that any static, space-charge-free, rotationally-symmetric electromagnetic field creates spherical aberrations which is why this corrector is useful [@Scherzer1936].
+This section will present a more complex example that uses Rose's hexapole corrector named after Harald Rose [@Rose1990; @Haider1998Nature]. This corrector makes it possible to correct for spherical aberration caused in this case by the Glaser magnetic lens. It was shown by Scherzer with Scherzer's theorem that any static, space-charge-free, rotationally-symmetric electromagnetic field creates spherical aberrations which is why this corrector is useful [@Scherzer1936]. See [](07_discussion.md#sec-rose-comparison) for an evaluation as well as comparison to theory.
 
 ```{figure} ./figures/field_rose.png
 :name: fig-field-rose
@@ -351,6 +351,7 @@ The five configurations visible in [](#fig-field-rose) are compared: no correcto
 
 The figure above shows the summed round axial field on the left, then the ray paths to the right, and the spot diagram at the probe is depicted below. The probe position is determined for each of the setups using the iterative grid search method to minimize least RMS. $A_2$ or $C_{23}$ cancels exactly for the double thin hexapole setup while it nearly cancels for the field hexapoles with varying lengths. The thin pair leaves $C_{30}$ unchanged, while the 40 mm pair greatly lowers it.
 
+(sec-currentloop)=
 ## Current loop
 
 This section presents a trace through a 3D sampled field, specifically a current loop producing a field which is computed using the Biot-Savart law and sampled.
