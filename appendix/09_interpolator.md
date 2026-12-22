@@ -16,7 +16,7 @@ EM Ray Tracer often uses sampled functions where the underlying analytical descr
 
 It was initially attempted to use a finite-window polynomial least-squared approach where around each spline of interest the points around (order+1) were used to fit a polynomial basis. Chebyshev polynomials were used as they provide optimized orthogonality on the domain $[-1,1]$. Due to this domain requirement, the span had to be moved and rescaled to sit within the optimal domain for each window.
 
-After implementation, tests on the interpolator quickly showed an important flaw. This method does not enforce the continuity ($C^2$ at minimum preferably) between the polynomials of each spline and therefore was too local. At each datapoint, a discontinuity of the derivative could be seen which created unstable behavior in the solver, as illustrated in [](#fig-window-pol-fail).
+After implementation, tests on the interpolator quickly showed an important flaw. This method does not enforce the continuity ($C^2$ at minimum preferably) between the polynomials of each spline and therefore was too local. At each datapoint, a discontinuity of the derivative could be seen which created unstable behavior in the solver, as illustrated below.
 
 ::::{div}
 :class: grid grid-cols-1 md:grid-cols-3 gap-4 items-start
