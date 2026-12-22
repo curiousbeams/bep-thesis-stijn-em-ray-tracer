@@ -28,6 +28,7 @@ project:
   exclude:
     - README.md
     - notebooks/__pycache__/**
+    - empty-footer.md
   authors:
     - id: skempen
       name: Stijn Kempen
@@ -49,6 +50,8 @@ project:
 
 site:
   template: book-theme
+  parts:
+    primary_sidebar_footer: empty-footer.md
   options:
     hide_authors: true
     logo_text: EM Ray Tracer

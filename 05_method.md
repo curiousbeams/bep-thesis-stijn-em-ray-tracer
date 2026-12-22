@@ -477,7 +477,8 @@ $$
 
 Finally the rotation is found using $\theta=\frac{1}{2}\operatorname{arctan2}\left(\mathrm{Im}(s),\mathrm{Re}(s)\right)$.
 
-#### Larmor fit
+(larmor-fit)=
+#### Larmor fit 
 
 The Larmor fit method instead extracts the rotation information from the on-axis magnetic field and electrostatic potential, it solves the integral in {eq}`eq-larmor-integral`.
 
