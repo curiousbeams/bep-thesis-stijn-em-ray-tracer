@@ -52,7 +52,7 @@ history this repository carries on.
   results chapter with `:::{figure} #app:<name>`. `playground.py` holds the plotting and
   widget helpers.
 - `figures/`: the thesis figures, each widget's opening state as a static placeholder
-  (`<name>_placeholder.png`), the thumbnail, and the logos.
+  (`<name>_placeholder.png`), the cover (also the thumbnail), and the logos.
   `uv run python scripts/make_placeholders.py` regenerates the placeholders by running every
   notebook, and saves each notebook with the output of its `app:` cell, which the pages embed.
   Without that output a page shows neither the widget nor its placeholder, so rerun the script

@@ -462,7 +462,7 @@ The rotation applied on the rays has to be removed before performing the aberrat
 
 The direct fit only uses information from the output plane and the reference starting rays. It uses least squares to make a best guess on how much of a rotation the rays have experienced when traveling through the system. This method suffers from some ambiguity as a cross over of the rays and a rotation of $\pi$ appear to be equal in output. Thus, it was decided the direct fit is only allowed to find a rotation spanning from $-\pi/2$ to $\pi/2$.
 
-The least squares performed on a rotation matrix can be solved analytically [@DrydenMardia1998]. Using the 2 equations:
+The least squares performed on a rotation matrix can be solved analytically [@DrydenMardia2016]. Using the 2 equations:
 
 $$
 s=\sum_{\text{rays}\,:\,i} w_i\cdot\overline{\mathrm{ref}_i}\cdot W_i

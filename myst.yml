@@ -29,7 +29,7 @@ project:
   #     token: 'thesis'
   open_access: true
   license: CC-BY-4.0
-  thumbnail: ./figures/thumbnail.png
+  thumbnail: ./figures/cover.png
   requirements:
     - 'Dockerfile'
     - requirements.txt
