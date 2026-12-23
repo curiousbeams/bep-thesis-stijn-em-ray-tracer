@@ -19,12 +19,12 @@ A Differentiable Framework for Simulation, Aberration Analysis and Optimization 
 
 Author: Stijn Kempen  
 Supervisor: Dr. Georgios Varnavides  
-Department of Imaging Physics (ImPhys), Technical University Delft
+Department of Imaging Physics, Delft University of Technology
 
 {button}`Start reading <01_intro.md>`
 {button}`Interactive results <06_results.md>`
 
-![EM Ray Tracer cover: an electron gun and the ray fans it sends through a column](figures/cover.png)
+![EM Ray Tracer cover: an electron gun on top of a column, its beam fanning out and focused by the lenses below](figures/cover.png)
 
 +++
 
