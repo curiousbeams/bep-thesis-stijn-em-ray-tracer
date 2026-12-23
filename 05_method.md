@@ -1,4 +1,10 @@
-# Method
+---
+title: Method
+numbering:
+  enumerator: 5.%s
+site:
+  outline_maxdepth: 2
+---
 
 During the development of EM Ray Tracer, numerous design choices were made. The sections of this chapter will provide an in depth description and argumentation of these choices. Various alternative designs will be presented as well, some were even implemented partially before changing to the current design.
 
@@ -70,7 +76,7 @@ Warnings are also implemented throughout the package. These are used whenever a 
 The division of tasks is an important part to make a software manageable and expandable. EM Ray Tracer has been setup in such a way that various subsystems can be replaced and tested individually. A schematic of the internal structure of EM Ray Tracer is depicted in [](#fig-emrt-internals).
 
 ```{figure} ./figures/architecture.png
-:name: fig-emrt-internals
+:label: fig-emrt-internals
 
 Visualization of the sub-systems in EM Ray Tracer
 ```
@@ -92,7 +98,7 @@ In addition, there is a set of interpolation tools which are used throughout the
 ## Optical system
 
 ```{figure} ./figures/SEM.png
-:name: fig-standard-sem
+:label: fig-standard-sem
 
 System trace of a SEM with all the ideal components of a standard two condenser + objective SEM
 ```
@@ -124,7 +130,7 @@ For these components to be raytraced in the solver, they also have to be expande
 Currently, only the round field lens is setup to allow overlap with other round field lenses. When two or more components overlap, a so called field span component is instantiated that combines all component and sums their profiles together. This field span component is effectively one large field lens component.
 
 ```{figure} ./figures/overlap.png
-:name: fig-overlap
+:label: fig-overlap
 :width: 100%
 
 Illustrative representation on the current implementation of overlapping components
@@ -194,7 +200,7 @@ def analytic(z: torch.Tensor, phi0 = 1e3, Q = 1e3, K = 1):
 This function is consequently converted into a batched or vectorized function using `torch.vmap`. Higher derivatives can then be requested using iterated `torch.func.jacrev`, this calculates the derivative using automatic differentiation (AD). It was decided to use backward-mode AD instead of forward-mode AD as this was found to perform the differentiation $2.76\pm0.015$ times as fast. This was based upon statistically evaluating 1000 computations using both AD methods over the example field from above. The analytical field above can consequently be depicted as well as its derivatives, see [](#fig-analytical-profile).
 
 ```{figure} ./figures/analytical_fig.png
-:name: fig-analytical-profile
+:label: fig-analytical-profile
 :width: 50%
 
 Electrostatic potential profile and first derivative from profile defined above
@@ -310,7 +316,7 @@ $\mathbf{k}_2$ and $\mathbf{k}_3$ share the midpoint, so a step costs four evalu
 (sec-rk4arg)=
 #### Runge-Kutta 4 argumentation
 ```{figure} ./figures/rk4_fig.png
-:name: fig-rk4-illustrative-step
+:label: fig-rk4-illustrative-step
 :width: 50%
 
 Points evaluated at each Runge-Kutta 4 step [@lowebms_rk4]
@@ -356,14 +362,14 @@ For non-paraxial, the values for the equations of motion on the half-step grid a
 
 The trajectory provides access to the results found by the solver. It provides a number of options to the user for retrieving information from the trace.
 
-#### Position book keeping
+### Position book keeping
 
 The position of rays at $z$ positions are only kept in 2 cases. Either it is kept at planes as they are used to register information of the rays at a $z$ position.
 
 Otherwise, snapshots can be used to store the position of the rays at a large number of positions. If the user specifies the `"light"` option, the snapshots are only made at all start and end positions of the component. However if the snapshot feature is set to `True`, it will store all evaluated position of the trace. This allows visualizations to be made of non-linear sections at the cost of a more expensive bookkeeping.
 
 ```{figure} ./figures/trajectory.png
-:name: fig-plot-trajectory
+:label: fig-plot-trajectory
 :width: 100%
 
 Illustration showing the effect of different snapshot modes. Left shows the `True` snapshot mode which is accurate. The middle mode shows the `"light"` mode which simply linearly uses the end points to plot the rays. The right figure shows a graph with only the points for the `"light"` mode.
@@ -373,7 +379,7 @@ Illustration showing the effect of different snapshot modes. Left shows the `Tru
 
 The visualization module produces 2D ray and spot diagrams with `matplotlib` and 3D ray plots with `pyvista`. Trajectory plots require a trace made with `record=True`.
 
-#### Basic plots
+### Basic plots
 
 These plots form the building blocks used for the visualization system.
 
@@ -381,11 +387,11 @@ These plots form the building blocks used for the visualization system.
 - `plot_spot`: creates a spot diagram of the surviving rays on a plane.
 - `plot_rays_3d`: 3D view of the ray paths.
 
-#### Visualizing elements
+### Visualizing elements
 
 When an optical system is supplied, `draw_components` overlays its elements on the ray diagram such that their presence is visible. The thin lenses are modelled as solid lines, planes are dashed lines, apertures are thick bars with an opening, while deflectors and biprisms project as markers on the optical axis. Lenses and planes are labeled by their name if specified.
 
-#### Standard and composite plots
+### Standard and composite plots
 
 Finally there is a `Standardplots` group that uses the building blocks from above to create more complex visualizations.
 
@@ -431,7 +437,7 @@ The second is an iterative grid search, which reduces the risk of ending in a lo
 [](#fig-igs1) gives an illustrative example of a ray crossing where one of the steps in the iterative process is performed. The sample point on this grid that minimizes the RMS values is indicated in red. Note that the points just outside the domain are evaluated as well to ensure the complete domain is checked.
 
 ```{figure} ./figures/IGS.png
-:name: fig-igs1
+:label: fig-igs1
 :width: 100%
 
 Illustration demonstrating one step of the iterative grid search
@@ -440,7 +446,7 @@ Illustration demonstrating one step of the iterative grid search
 Similarly, [](#fig-igs2) gives an illustration on how the convergence sequence finds the minima of the RMS loss function.
 
 ```{figure} ./figures/IGS2.png
-:name: fig-igs2
+:label: fig-igs2
 :width: 100%
 
 Figure illustrating the iterative convergence sequence implemented
@@ -530,7 +536,7 @@ The schedulers supported by default in EM Ray Tracer are:
 - **Cosine Annealing**, decreases the learning rate from its initial value to a small minimum using a half cosine over a pre-specified number of steps. The decay is slow at the start and end, while it is fastest in the middle.
 
 ```{figure} ./figures/schedulers.png
-:name: fig-schedulers
+:label: fig-schedulers
 :width: 80%
 
 Illustration of the learning rate adjustment of the schedulers used throughout EM Ray Tracer

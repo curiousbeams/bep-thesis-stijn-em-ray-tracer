@@ -1,5 +1,11 @@
-(appendix-a)=
-# Interpolation tools
+---
+title: Interpolation tools
+label: appendix-a
+numbering:
+  enumerator: A.%s
+site:
+  outline_maxdepth: 2
+---
 
 EM Ray Tracer provides users the ability to model arbitrary optical setups for electron microscopes. They should be able to specify the field of their components and consequently use them within a system. Generally these fields are found using FEM methods and consequently sampled with no known underlying smooth analytical solution. To trace through the component, EM Ray Tracer uses $n$th order derivatives of the field which requires smooth differentiable functions.
 
@@ -18,32 +24,32 @@ It was initially attempted to use a finite-window polynomial least-squared appro
 
 After implementation, tests on the interpolator quickly showed an important flaw. This method does not enforce the continuity ($C^2$ at minimum preferably) between the polynomials of each spline and therefore was too local. At each datapoint, a discontinuity of the derivative could be seen which created unstable behavior in the solver, as illustrated below.
 
-::::{div}
-:class: grid grid-cols-1 md:grid-cols-3 gap-4 items-start
+::::{figure}
+:label: fig-windowed-polynomials
 
-:::{div}
-```{image} /figures/windowpol1.png
+:::{figure} /figures/windowpol1.png
+:label: fig-windowpol-data
 :alt: Random illustrative dataset of points
-```
-(a) Random illustrative dataset of points
+
+Random illustrative dataset of points
 :::
 
-:::{div}
-```{image} /figures/windowpol2.png
+:::{figure} /figures/windowpol2.png
+:label: fig-windowpol-windows
 :alt: Windowed interpolation
-```
-(b) Windowed interpolation performed between any two point using 3th order polynomials
+
+Windowed interpolation performed between any two point using 3th order polynomials
 :::
 
-:::{div}
-```{image} /figures/windowpol3.png
+:::{figure} /figures/windowpol3.png
+:label: fig-windowpol-splines
 :alt: Resulting splines
-```
-(c) Resulting splines with mismatching derivatives at connection points
-:::
-::::
 
-**Figure:** Figures depicting derivative mismatch in windowed polynomials
+Resulting splines with mismatching derivatives at connection points
+:::
+
+Figures depicting derivative mismatch in windowed polynomials
+::::
 
 This flaw was fundamental, therefore a different interpolation method was investigated.
 
@@ -74,7 +80,7 @@ $$
 The first few orders of the basis functions are illustrated in [](#fig-bspline-basis).
 
 ```{figure} /figures/bspline_basis.png
-:name: fig-bspline-basis
+:label: fig-bspline-basis
 
 Figure illustrating the first few order basis function shapes positioned at different knots [@YADAV2020]
 ```

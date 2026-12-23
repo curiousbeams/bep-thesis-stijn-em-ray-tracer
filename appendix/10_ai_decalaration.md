@@ -1,8 +1,13 @@
-# Declaration of Generative AI Usage
+---
+title: Declaration of Generative AI Usage
+short_title: AI Declaration
+site:
+  outline_maxdepth: 2
+---
 
 I hereby explicitly disclose the use of generative Artificial Intelligence (AI) tools in the research, development, and write-up of EM Ray Tracer:
 
-**Anthropic Claude Sonnet 5.5 (Sep - Dec 2026):**
+## Anthropic Claude Sonnet 5.5 (Sep - Dec 2026)
 
 - **Research:** used to provide personalized explanations of theoretical subjects throughout EM Ray Tracer, used to verify whether the author has the correct understanding of theoretical knowledge.
 
@@ -18,6 +23,6 @@ I hereby explicitly disclose the use of generative Artificial Intelligence (AI) 
 
 - **Writing:** Claude was used in reviewing the written sections. Any feedback of Claude was evaluated and integrated into the final thesis by the author himself.
 
-**Statement of Responsibility:**
+## Statement of Responsibility
 
 Consistent with TU Delft's Student Responsibilities guidelines

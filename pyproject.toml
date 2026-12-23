@@ -1,34 +1,42 @@
 [project]
-name = "thesis-em-ray-tracer"
+name = "bep-thesis-stijn-em-ray-tracer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Bachelor thesis on EM Ray Tracer, a differentiable framework for electron-optical simulation, aberration analysis and optimization"
 readme = "README.md"
 authors = [
-    { name = "stjkempen", email = "stjkempen@gmail.com" }
+    { name = "Stijn Kempen", email = "stjkempen@gmail.com" }
 ]
 requires-python = ">=3.12"
+# Everything here goes into the kernel image that runs the widgets (Dockerfile and
+# requirements.txt); tools for writing and building the site are in the dev group below.
 dependencies = [
-    "em-ray-tracer",
-    "ipympl>=0.10.0",
-    "jupyterlab>=4.7.0",
-    "jupytext>=1.19.8",
-    "matplotlib>=3.11.2",
-    "ipywidgets>=8.1.8",
-    "mystmd>=1.15.0",
+    "em-ray-tracer",          # pinned below
+    "torch>=2.16.0",          # CPU wheels, pinned to the CPU index below
     "numpy>=2.5.5",
-    "torch>=2.16.0",
+    "matplotlib>=3.11.2",
+    "ipympl>=0.10.0",
+    "ipywidgets>=8.1.8",
+    # ipykernel 7 runs widget messages on a subshell thread, so ipympl renders a figure while
+    # a callback on the main thread is redrawing it; 6 keeps every message on one thread
     "ipykernel>=6.29,<7",
+    "jupyterlab>=4.7.0",
     "jupyterlab-myst>=2.6.0",
 ]
 
-
-
-[build-system]
-requires = ["uv_build>=0.12.10,<0.13.0"]
-build-backend = "uv_build"
+[dependency-groups]
+dev = [
+    "mystmd>=1.15.0",
+    "jupytext>=1.19.8",
+    "nbclient",
+    "nbformat",
+]
 
 [tool.uv.sources]
-em-ray-tracer = { git = "https://github.com/curiousbeams/em-ray-tracer" }
+# A commit tarball rather than git+https, so the slim kernel image needs no git. 75089de is
+# em-ray-tracer's main as of the thesis; bump it here, then re-lock and re-export.
+em-ray-tracer = { url = "https://github.com/curiousbeams/em-ray-tracer/archive/75089de6f464b0583d00d50720966ec41bb209ea.tar.gz" }
+# The default Linux torch wheel pulls in the CUDA libraries, several GB the
+# CPU-only container never uses.
 torch = [{ index = "pytorch-cpu" }]
 
 [[tool.uv.index]]

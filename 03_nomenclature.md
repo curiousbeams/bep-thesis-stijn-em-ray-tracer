@@ -1,9 +1,15 @@
-(nomenclature)=
-# Nomenclature
+---
+title: Nomenclature
+label: nomenclature
+site:
+  hide_outline: true
+---
 
 Symbols are listed per category. Some letters are reused in different chapters (e.g. $p$, $k$, $n$, $m$, $h$); the context given in the description indicates which meaning applies. Units are given where a symbol has a dimension; "–" denotes a dimensionless quantity.
 
-## Ray coordinates and variables
+::::{tab-set}
+
+:::{tab-item} Ray coordinates and variables
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -23,8 +29,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $\Delta w$ | Aberration displacement, $\Delta w=\Delta x+i\Delta y$ | $\mathrm{m}$ |
 | $u$ | Squared radius, $u=x^2+y^2$, used in the Laplace expansion | $\mathrm{m^2}$ |
 | `weight`/`alive` | Per-ray transmission weight, which only apertures may lower | – |
+:::
 
-## Optical components
+:::{tab-item} Optical components
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -38,8 +45,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $w_{\mathrm{edge}}$ | Edge width of a soft aperture | $\mathrm{m}$ |
 | $t$ | Normalised radial variable of the soft aperture, clamped between 0 and 1 | – |
 | $f(t)$ | Smoothstep function $f(t)=t^2(3-2t)$ | – |
+:::
 
-## Physical constants and electron dynamics
+:::{tab-item} Physical constants and electron dynamics
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -55,8 +63,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $\eta$ | Constant $\eta=\sqrt{e/2m_e}$ | $\mathrm{C^{1/2}\,kg^{-1/2}}$ |
 | $s$ | Magnetic coupling $s=e/p=\sqrt{e/(2m\hat{\Phi})}$ in the equations of motion | $\mathrm{T^{-1}\,m^{-1}}$ |
 | $w$ (equations of motion) | Geometric factor $\sqrt{1+x'^2+y'^2}$ | – |
+:::
 
-## Fields and potentials
+:::{tab-item} Fields and potentials
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -77,8 +86,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $\mathbf{J}$ | Current density | $\mathrm{A\,m^{-2}}$ |
 | $k_x,\,k_y,\,k_z$ | Spatial frequencies in the Fourier solution for $\Phi_e$ | $\mathrm{m^{-1}}$ |
 | $\tilde{\phi},\ \tilde{\rho}$ | Fourier transforms of the potential and the charge density | – |
+:::
 
-## Field expansions, lens models and the Rose corrector
+:::{tab-item} Field expansions, lens models and the Rose corrector
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -94,8 +104,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $K^{*}$ | Hexapole strength for which $C_{30}$ vanishes | $\mathrm{m^{-2}}$ |
 | $L$ | Length of a field component or span; length of the field hexapole | $\mathrm{m}$ |
 | $h$ | Step size of the integrator, $h=L/n$; in the Rose corrector, ratio between the position $w$ at H1 and the slope $\omega$ at the probe plane | $\mathrm{m}$ |
+:::
 
-## Aberration analysis and fitting
+:::{tab-item} Aberration analysis and fitting
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -115,8 +126,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $z_{\mathrm{probe}}$ | Position of the probe (least-RMS) plane | $\mathrm{m}$ |
 | $\mathrm{ref}_i$ | Reference value ($w_{\mathrm{in}}$ or $\omega_{\mathrm{in}}$) of ray $i$ in the rotation fit | – |
 | $M_0,\ M_1$ | Real coefficients of the rotation model; $c_0=e^{i\theta}M_0$ and $c_1=e^{i\theta}M_1$ | – |
+:::
 
-## Numerical integration
+:::{tab-item} Numerical integration
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -130,8 +142,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $n$ (solver) | Number of steps in a span, $n=\lceil L/\Delta z\rceil$ | – |
 | $\mathcal{O}(\cdot)$ | Order of magnitude (error or computational complexity) | – |
 | $\lceil\cdot\rceil,\ \lfloor\cdot\rfloor$ | Ceiling and floor function | – |
+:::
 
-## B-spline fitting
+:::{tab-item} B-spline fitting
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -146,8 +159,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $P$ (B-spline) | Penalty matrix, $P=D^{\top}D$ | – |
 | $C^{p-1}$ | Class of functions that are $p-1$ times continuously differentiable | – |
 | $i$ | Imaginary unit | – |
+:::
 
-## Operators and notation
+:::{tab-item} Operators and notation
 
 | Symbol | Description | Unit |
 |:--|:--|:--|
@@ -160,8 +174,9 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | $\lvert\cdot\rvert,\ \lVert\cdot\rVert$ | Absolute value (modulus) and Euclidean norm | – |
 | $\mathrm{Var}(\cdot)$ | Variance over the rays in a bundle | – |
 | $\arctan 2$ | Two-argument arctangent | $\mathrm{rad}$ |
+:::
 
-## Abbreviations
+:::{tab-item} Abbreviations
 
 | Abbreviation | Meaning |
 |:--|:--|
@@ -178,3 +193,6 @@ Symbols are listed per category. Some letters are reused in different chapters (
 | SGD | Stochastic gradient descent |
 | 3D | Three-dimensional |
 | C, H1, H2, TL1, TL2, OL | Collimator, first and second hexapole, transfer lenses and objective lens of the Rose corrector |
+:::
+
+::::

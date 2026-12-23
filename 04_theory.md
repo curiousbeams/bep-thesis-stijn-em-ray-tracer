@@ -1,4 +1,10 @@
-# Theory
+---
+title: Theory
+numbering:
+  enumerator: 4.%s
+site:
+  outline_maxdepth: 2
+---
 
 EM Ray Tracer is a computational platform for electron-optical simulation and design that utilizes concepts and methods from several scientific and engineering disciplines. Its development requires the implementation and combination of theories spanning a broad range of fields, from classical electron mechanics to numerical analysis.
 
@@ -127,7 +133,7 @@ t\equiv\frac{R_{\mathrm{outer}}^2-r^2}{R_{\mathrm{outer}}^2-R_{\mathrm{inner}}^2
 and $t$ is clamped between 0 and 1. The application of this soft edge function is illustrated in [](#fig-softedge).
 
 ```{figure} ./figures/softedge.png
-:name: fig-softedge
+:label: fig-softedge
 :width: 100%
 
 Soft aperture edge of radius $R = 2$ mm and edge width $w = 1$ mm.
@@ -195,7 +201,7 @@ This section will present a derivation on how the equations of motion for an ele
 The electron microscopes this software is designed for often have electron voltages ranging from 1 kV up to 200 kV. At 1 kV the speed of the electron according to the classical theory is overestimated by 0.15% while at 200 kV this overestimate increase to 27.24%.
 
 ```{figure} ./figures/electron_rel.png
-:name: fig-classical-vs-relativistic
+:label: fig-classical-vs-relativistic
 :width: 50%
 
 Illustration showing deviation between classical and relativistic theory on the speed of the electron when having been accelerated by a voltage [@richtberg_virtuelle_experimente]
@@ -558,7 +564,7 @@ B_z(z)=\frac{B_0}{1+\left(\frac{z}{a}\right)^2}
 $B_0,a$ are the parameters in this equation. $B_0$ affects the global strength of the lens, $a$ influences how spread out as well as how sharp the field is.
 
 ```{figure} ./figures/glaser_profile.png
-:name: fig-glaser-varying
+:label: fig-glaser-varying
 :width: 100%
 
 Figure illustrating the Glaser axial profile.
@@ -580,7 +586,7 @@ Schiske's electrostatic lens initially formulated by Peter Schiske is a round el
 $\Phi_0,k,a$ are the parameters in this equation. $\Phi_0$ is the voltage of the incoming electron with respect to the voltage at which the electron was stationary. $k$ affects the strength of the einzel lens, the closer $k$ is to 1 the closer the electron will be to becoming stationary at the field centre. $a$ influences how spread out as well as how sharp the field is.
 
 ```{figure} ./figures/schiske_profile.png
-:name: fig-schiske-profile
+:label: fig-schiske-profile
 :width: 100%
 
 Figure illustrating Schiske's axial profile.
@@ -622,7 +628,7 @@ The polar basis of coefficients only supports on-axis aberrations in contrast to
 Where $a=\frac{n+1-m}{2}$ and $b=\frac{n+1+m}{2}$. A visual representation of the aberrations within this basis can be seen in [](#fig-polar-aberr).
 
 ```{figure} ./figures/polarfolds.png
-:name: fig-polar-aberr
+:label: fig-polar-aberr
 :width: 50%
 
 Figure illustrating the effect of each polar coefficient on the ray [@elementalmicroscopy_EM000005]

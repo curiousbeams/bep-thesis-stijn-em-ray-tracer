@@ -1,4 +1,10 @@
-# Conclusion
+---
+title: Conclusion
+numbering:
+  enumerator: 8.%s
+site:
+  outline_maxdepth: 2
+---
 
 This thesis presented the design and implementation of EM Ray Tracer, a differentiable framework for simulation, aberration analysis and optimization of electron-optical systems. The package set three objectives: Aberration analysis, Optimization and Education. It will be shown how each is met and why.
 

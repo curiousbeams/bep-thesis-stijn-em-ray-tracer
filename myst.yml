@@ -1,11 +1,16 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  id: curious-beams-thesis-em-ray-tracer
+  id: curious-beams-bep-thesis-stijn-em-ray-tracer
   title: EM Ray Tracer
   subtitle:
     A Differentiable Framework for Simulation, Aberration Analysis and Optimization
      of Electron-Optical Systems
+  short_title: EM Ray Tracer
+  description: >-
+    Bachelor thesis in Applied Physics at TU Delft: EM Ray Tracer, an open-source PyTorch
+    package that traces electrons through thin, field and 3D components, fits their
+    aberrations to arbitrary order, and optimizes any parameter by automatic differentiation.
   keywords:
     - electron optics
     - ray tracing
@@ -13,11 +18,18 @@ project:
     - automatic differentiation
     - PyTorch
     - scanning electron microscopy
-  github: https://github.com/stjkempen/thesis-em-ray-tracer
+  github: https://github.com/curiousbeams/bep-thesis-stijn-em-ray-tracer
   bibliography: bibliography.bib
   jupyter: true
+  # For live widgets with `myst start`, run a local Jupyter server (see README.md) and use
+  # this block instead of `jupyter: true`.
+  # jupyter:
+  #   server:
+  #     url: 'http://localhost:8888'
+  #     token: 'thesis'
   open_access: true
   license: CC-BY-4.0
+  thumbnail: ./figures/thumbnail.png
   requirements:
     - 'Dockerfile'
     - requirements.txt
@@ -28,16 +40,21 @@ project:
   exclude:
     - README.md
     - notebooks/__pycache__/**
-    - empty-footer.md
   authors:
     - id: skempen
       name: Stijn Kempen
       email: s.t.j.kempen@student.tudelft.nl
+      affiliations:
+        - id: imphys
+          department: Imaging Physics, Applied Sciences
+          institution: Delft University of Technology
+          address: Gebouw 22, Lorentzweg 1, 2628 CJ, Delft, NL
+          ror: 02e2c7k09
     - id: gvarnavides
       name: Georgios Varnavides
       email: g.varnavides@tudelft.nl
       orcid: 0000-0001-8338-3323
-
+      affiliations: [imphys]
       roles:
         - Conceptualization
         - Funding acquisition
@@ -46,15 +63,37 @@ project:
         - Validation
         - Visualization
         - Writing - original draft
-
+  abbreviations:
+    AD: automatic differentiation
+    CUDA: Compute Unified Device Architecture
+    FEM: finite element method
+    GPU: graphics processing unit
+    L-BFGS: limited-memory Broyden-Fletcher-Goldfarb-Shanno
+    RK4: fourth-order Runge-Kutta
+    RMS: root mean square
+    SEM: scanning electron microscope
+    SGD: stochastic gradient descent
+  toc:
+    - file: index.md
+    - file: 01_intro.md
+    - file: 02_abstract.md
+    - file: 03_nomenclature.md
+    - file: 04_theory.md
+    - file: 05_method.md
+    - file: 06_results.md
+    - file: 07_discussion.md
+    - file: 08_conclusion.md
+    - title: Appendix
+      children:
+        - file: appendix/09_interpolator.md
+        - file: appendix/10_ai_decalaration.md
+    - title: Notebooks
+      children:
+        - pattern: notebooks/*.ipynb
 
 site:
   template: book-theme
-  parts:
-    primary_sidebar_footer: empty-footer.md
   options:
     hide_authors: true
     logo_text: EM Ray Tracer
     logo: figures/logos/opening_logo_white_lines.png
-  domains:
-    - stjkempen.curve.space

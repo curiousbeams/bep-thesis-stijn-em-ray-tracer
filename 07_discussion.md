@@ -1,4 +1,10 @@
-# Discussion
+---
+title: Discussion
+numbering:
+  enumerator: 7.%s
+site:
+  outline_maxdepth: 2
+---
 
 This chapter will discuss various asymmetries and inaccuracies found throughout EM Ray Tracer. These include the divergence of the field expansion, the convention in truncation, B-spline accuracy evaluation and a comparison between the Larmor rotation fit and the direct fit for rotation.
 
@@ -40,7 +46,7 @@ This theory was evaluated by tracing rays in various conditions. This evaluation
 An evaluation can be performed on how well the Larmor rotation estimate is performed using a direct fit and a Larmor integral fit. The comparison was performed on a Glaser magnetic lens of various strengths and $a=1\,\mathrm{mm}$. It was compared to the analytical rotation in case of the infinite spanning lens.
 
 ```{figure} ./figures/rot_comparison.png
-:name: fig-rot-comparison
+:label: fig-rot-comparison
 :width: 100%
 
 Results of comparison between direct fit, Larmor fit and theory. A step size of 0.01 mm was used for a Glaser lens with $a = 1\,\mathrm{mm}$, the Larmor integrator uses 10001 points equally spaced over the components span. The component span starts from $-100a$ and ends at the Gaussian reference plane.
@@ -63,7 +69,7 @@ As a result, this error contribution for the direct fit is yet to be explained a
 In this section a common cause of ray divergence is discussed. Runge's phenomenon causes polynomials fitted to sample points to oscillate heavily if the order is too high and the number of sample points is too low. A clear example is visualized in [](#fig-runge).
 
 ```{figure} ./figures/ringing.png
-:name: fig-runge
+:label: fig-runge
 :width: 80%
 
 Clear example of ringing due to too few samples and too high order. Order 7 with 2 mm spacing, originates as on-axis profile sliced from a 3D field that did not converge
@@ -85,7 +91,7 @@ However, ringing can still occur as [](#fig-runge) uses many of these tricks alr
 This section evaluates the results found using Rose's corrector in [](#sec-result-rose).
 
 ```{figure} ./figures/Rose_eval.png
-:name: fig-rose-eval
+:label: fig-rose-eval
 :width: 100%
 
 Visual error evaluation of Rose's hexapole corrector

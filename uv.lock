@@ -150,6 +150,52 @@ wheels = [
 ]
 
 [[package]]
+name = "bep-thesis-stijn-em-ray-tracer"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "em-ray-tracer" },
+    { name = "ipykernel" },
+    { name = "ipympl" },
+    { name = "ipywidgets" },
+    { name = "jupyterlab" },
+    { name = "jupyterlab-myst" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "jupytext" },
+    { name = "mystmd" },
+    { name = "nbclient" },
+    { name = "nbformat" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "em-ray-tracer", url = "https://github.com/curiousbeams/em-ray-tracer/archive/75089de6f464b0583d00d50720966ec41bb209ea.tar.gz" },
+    { name = "ipykernel", specifier = ">=6.29,<7" },
+    { name = "ipympl", specifier = ">=0.10.0" },
+    { name = "ipywidgets", specifier = ">=8.1.8" },
+    { name = "jupyterlab", specifier = ">=4.7.0" },
+    { name = "jupyterlab-myst", specifier = ">=2.6.0" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "numpy", specifier = ">=2.5.5" },
+    { name = "torch", specifier = ">=2.16.0", index = "https://download.pytorch.org/whl/cpu" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "jupytext", specifier = ">=1.19.8" },
+    { name = "mystmd", specifier = ">=1.15.0" },
+    { name = "nbclient" },
+    { name = "nbformat" },
+]
+
+[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -518,13 +564,23 @@ wheels = [
 [[package]]
 name = "em-ray-tracer"
 version = "0.1.0"
-source = { git = "https://github.com/curiousbeams/em-ray-tracer#75089de6f464b0583d00d50720966ec41bb209ea" }
+source = { url = "https://github.com/curiousbeams/em-ray-tracer/archive/75089de6f464b0583d00d50720966ec41bb209ea.tar.gz" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
 ]
+sdist = { hash = "sha256:156b362c259018e0f9f96a7f11c2a6a64da7675e4e54084cdaf6c8a0a4c4c693" }
+
+[package.metadata]
+requires-dist = [
+    { name = "matplotlib" },
+    { name = "numpy", specifier = ">2" },
+    { name = "pyvista", marker = "extra == 'viz'" },
+    { name = "torch", specifier = ">=2.7.0" },
+]
+provides-extras = ["viz"]
 
 [[package]]
 name = "executing"
@@ -2236,40 +2292,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/80/1f/d0c49992ee34a211110ff0e1b3fbfbea52dac0a43774bf54690375fdf102/terminado-0.19.0.tar.gz", hash = "sha256:735bfd8122589505f79e3a4f4145b980bbcc2217fe8355afb07f157507e549a4", size = 46854, upload-time = "2026-12-09T19:03:55.263Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5a/4f/feeca4e73d7b4493f8ba7dad936d0a7f66b6c818320aaa4b4bd66b2b5748/terminado-0.19.0-py3-none-any.whl", hash = "sha256:ffaf84487b91737eb0a5e761786b6fdfba1d8f24f7b659c9a1d56bd31050882a", size = 21570, upload-time = "2026-12-09T19:03:52.917Z" },
-]
-
-[[package]]
-name = "thesis-em-ray-tracer"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "em-ray-tracer" },
-    { name = "ipykernel" },
-    { name = "ipympl" },
-    { name = "ipywidgets" },
-    { name = "jupyterlab" },
-    { name = "jupyterlab-myst" },
-    { name = "jupytext" },
-    { name = "matplotlib" },
-    { name = "mystmd" },
-    { name = "numpy" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "em-ray-tracer", git = "https://github.com/curiousbeams/em-ray-tracer" },
-    { name = "ipykernel", specifier = ">=6.29,<7" },
-    { name = "ipympl", specifier = ">=0.10.0" },
-    { name = "ipywidgets", specifier = ">=8.1.8" },
-    { name = "jupyterlab", specifier = ">=4.7.0" },
-    { name = "jupyterlab-myst", specifier = ">=2.6.0" },
-    { name = "jupytext", specifier = ">=1.19.8" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "mystmd", specifier = ">=1.15.0" },
-    { name = "numpy", specifier = ">=2.5.5" },
-    { name = "torch", specifier = ">=2.16.0", index = "https://download.pytorch.org/whl/cpu" },
 ]
 
 [[package]]
